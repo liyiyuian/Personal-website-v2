@@ -45,6 +45,7 @@ const Head = ({ title, description, image }) => {
       <html lang="en" />
 
       <meta name="description" content={seo.description} />
+      <meta name="keywords" content="Ian Lee, Yi-Yuan Lee, computational biology, protein drug design, Evoris Therapeutics, Duit, AI drug discovery, protein-protein interactions, IBD therapeutics, research feed, Cornell University" />
       <meta name="image" content={seo.image} />
 
       <meta property="og:title" content={seo.title} />

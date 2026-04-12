@@ -2,9 +2,9 @@ const config = require('./src/config');
 
 module.exports = {
   siteMetadata: {
-    title: 'Yi-Yuan Lee',
+    title: 'Ian (Yi-Yuan) Lee, Ph.D. | Computational Biologist & Founder',
     description:
-      'Ian Lee, Ph.D. — Computational biologist and founder of Evoris Therapeutics and Duit. Building AI-driven tools for drug discovery and research.',
+      'Ian Lee, Ph.D. — Computational biologist and co-founder of Evoris Therapeutics and Duit. Building AI-driven tools for drug discovery and research.',
     siteUrl: 'https://liyiyuian.github.io/', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '@liyiyuian',
@@ -35,8 +35,8 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: 'Yi-Yuan Lee',
-        short_name: 'Yi-Yuan Lee',
+        name: 'Ian (Yi-Yuan) Lee, Ph.D.',
+        short_name: 'Ian Lee',
         start_url: '/',
         background_color: config.colors.darkNavy,
         theme_color: config.colors.navy,
