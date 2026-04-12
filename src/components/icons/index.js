@@ -17,3 +17,4 @@ export { default as IconTwitter } from './twitter';
 export { default as IconScholar } from './scholar';
 export { default as IconFileText } from './filetext';
 export { default as IconMessage } from './message';
+export { default as IconMedium } from './medium';

@@ -15,8 +15,8 @@ module.exports = {
       url: 'https://www.linkedin.com/in/liyiyuian',
     },
     {
-      name: 'Twitter',
-      url: 'https://twitter.com/liyiyuian',
+      name: 'Medium',
+      url: 'https://medium.com/@CompXBio',
     },
   ],
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
 import { navDelay, loaderDelay } from '@utils';
@@ -11,10 +11,27 @@ const StyledHeroSection = styled.section`
   min-height: 100vh;
   height: 100vh;
   padding: 0;
+  position: relative;
 
   @media (max-height: 700px) and (min-width: 700px), (max-width: 360px) {
     height: auto;
     padding-top: var(--nav-height);
+  }
+
+  .vanta-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  > div {
+    position: relative;
+    z-index: 1;
   }
 
   h1 {
@@ -40,15 +57,27 @@ const StyledHeroSection = styled.section`
     max-width: 540px;
   }
 
+  .cta-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 50px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
   .email-link {
     ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 50px;
   }
 `;
 
 const Hero = () => {
   const [isMounted, setIsMounted] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const vantaRef = useRef(null);
+  const vantaEffect = useRef(null);
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -56,39 +85,77 @@ const Hero = () => {
     }
 
     const timeout = setTimeout(() => setIsMounted(true), navDelay);
-    return () => clearTimeout(timeout);
+
+    const loadVanta = () => {
+      const threeScript = document.createElement('script');
+      threeScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js';
+      threeScript.onload = () => {
+        const vantaScript = document.createElement('script');
+        vantaScript.src = 'https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.cells.min.js';
+        vantaScript.onload = () => {
+          if (window.VANTA && vantaRef.current) {
+            vantaEffect.current = window.VANTA.CELLS({
+              el: vantaRef.current,
+              mouseControls: true,
+              touchControls: true,
+              gyroControls: false,
+              minHeight: 200.0,
+              minWidth: 200.0,
+              scale: 1.0,
+              color1: 0x0a192f,
+              color2: 0x112240,
+              size: 1.5,
+              speed: 2.0,
+            });
+          }
+        };
+        document.head.appendChild(vantaScript);
+      };
+      document.head.appendChild(threeScript);
+    };
+
+    loadVanta();
+
+    return () => {
+      clearTimeout(timeout);
+      if (vantaEffect.current) {
+        vantaEffect.current.destroy();
+      }
+    };
   }, []);
 
   const one = <h1>Hi, my name is</h1>;
   const two = <h2 className="big-heading">Ian Lee</h2>;
-  const three = <h3 className="big-heading">I answer biological questions with computers.</h3>;
+  const three = <h3 className="big-heading">I develop protein drugs and build AI tools.</h3>;
   const four = (
     <>
-      <p>
-        I'm a Ph.D. candidate in{' '}
+      <p>I am a Postdoc in{' '}
         <a href="https://medium.com/@CompXBio/what-is-computational-biology-20edf18611a8">Computational Biology</a>,{' '}
         <a href="https://eship.cornell.edu/life-sciences-technology-innovation-fellowship-cohort-2024-25/">Life Sciences Technology Innovation Fellow</a>,{' '}
         and <a href="https://cvg.cornell.edu/scholars.php">CVG Distinguished Scholar</a>{' '} at Cornell University.
       </p>
-      <p>
-        Ever since I laid my eyes upon the nature, my gaze has been transfixed
-        by its tantalizing complexity and simple beauty.</p>
     </>
   );
   const five = (
-    <a
-      className="email-link"
-      href="https://medium.com/@CompXBio"
-      target="_blank"
-      rel="noreferrer">
-      Check out my Medium posts!
-    </a>
+    <div className="cta-links">
+      <span className="email-link">
+        Evoris Therapeutics
+      </span>
+      <a
+        className="email-link"
+        href="https://duitapp.ai"
+        target="_blank"
+        rel="noreferrer">
+        Duit — Read what matters
+      </a>
+    </div>
   );
 
   const items = [one, two, three, four, five];
 
   return (
     <StyledHeroSection>
+      <div className="vanta-bg" ref={vantaRef} />
       {prefersReducedMotion ? (
         <>
           {items.map((item, i) => (

@@ -125,8 +125,7 @@ const About = () => {
     sr.reveal(revealContainer.current, srConfig());
   }, []);
 
-  // const skills = ['JavaScript (ES6+)', 'TypeScript', 'React', 'Eleventy', 'Node.js', 'WordPress'];
-  const skills = ['Python/PyTorch/R', 'C/C++/Rust', 'Bash/AWK', 'NeoVIM \u2665', 'Latex/Markdown \u2665'];
+  const skills = ['Python/PyTorch/R', 'C/C++/Rust', 'Bash/AWK', 'NeoVIM \u2665', 'Latex/Markdown \u2665', 'Entrepreneurship'];
 
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
@@ -139,20 +138,15 @@ const About = () => {
               Hi, I'm Ian (Hokkien: Lí I̍k-uán; Mandarin: Yi-Yuan Lee), proudly born and raised in Taiwan 🇹🇼.
             </p>
             <p>
-              My research focuses on developing deep learning algorithms in
+              My research focuses on developing deep learning algorithms for
               biomarker-drug discovery through cross-species protein-protein interactions, and single-cell RNA sequencing analysis with Professor{' '}
-              <a href='https://www.britolab.org/'>Ilana Brito</a>.
+              <a href='https://www.britolab.org/'>Ilana Brito</a> at Cornell University.
+              Previously, I worked with Professor{' '}<a href='https://mohimanilab.cbd.cmu.edu/'>Hosein Mohimani</a> at Carnegie Mellon University, where I built{' '}
+              <a href='https://www.nature.com/articles/s41467-023-39905-4'>HypoRiPPAtlas</a> (<i>Nature Communications, 2023</i>), a computational platform for discovering bioactive natural products.
             </p>
             <p>
-              Research needs to extend beyond the lab to make real-world impact. I am committed to a venture of translating our findings.
-            </p>
-            <p>
-              In my previous work with Professor{' '} <a href='https://mohimanilab.cbd.cmu.edu/'>Hosein Mohimani</a> at Carnegie Mellon University,               
-              I developed a computational platform in discovery bioactive natural products. (<a href='https://www.nature.com/articles/s41467-023-39905-4'>HypoRiPPAtlas</a>, <i>Nature Communications, 2023</i>)
-            </p>
-            <p>
-              I believe deep learning and computational modeling are the most exciting techniques
-              that can push the boundary of biomedical research towards a new horizon, and it will be the next game-changer in healthcare.
+              I'm translating my PPI research into real-world therapeutics through Evoris Therapeutics, where we design next-generation protein drugs for IBD, lupus, and metabolic disorders.
+              On the side, I built <a href='https://duitapp.ai'>Duit</a>, an AI-powered research feed that helps researchers stay on top of new publications, born from my own frustration with keeping up across hundreds of journals.
             </p>
             <p>Here are tools I use and LOVE for research:</p>
           </div>

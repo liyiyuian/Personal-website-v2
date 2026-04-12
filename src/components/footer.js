@@ -124,7 +124,7 @@ const Footer = () => {
     
         <div>
           <span>
-            Updated: 11.17.2024
+            Updated: 09.29.2025
           </span>
         </div>
       </StyledCredit>

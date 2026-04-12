@@ -21,7 +21,7 @@
     "clean": "gatsby clean",
     "prepare": "husky install",
     "lint-staged": "lint-staged",
-    "deploy": "gatsby build && gh-pages -d public -b main"
+    "deploy": "gatsby build && gh-pages -d public -b main --repo git@github.com:liyiyuian/liyiyuian.github.io.git"
   },
   "lint-staged": {
     "*.{js,css,json,md}": [
@@ -41,12 +41,12 @@
     "gatsby-link": "^5.12.1",
     "gatsby-page-utils": "^3.12.1",
     "gatsby-plugin-google-analytics": "^5.12.0",
+    "gatsby-plugin-google-gtag": "^5.15.0",
     "gatsby-plugin-image": "^3.12.3",
     "gatsby-plugin-manifest": "^5.12.3",
     "gatsby-plugin-netlify": "^5.1.1",
-    "gatsby-plugin-offline": "^6.12.3",
     "gatsby-plugin-react-helmet": "^6.12.0",
-    "gatsby-plugin-robots-txt": "^1.5.6",
+    "gatsby-plugin-robots-txt": "^1.8.0",
     "gatsby-plugin-sharp": "^5.12.3",
     "gatsby-plugin-sitemap": "^6.12.3",
     "gatsby-plugin-styled-components": "^6.12.0",

@@ -18,6 +18,7 @@ import {
   IconScholar,
   IconFileText,
   IconMessage,
+  IconMedium,
 } from '@components/icons';
 
 const Icon = ({ name }) => {
@@ -56,6 +57,8 @@ const Icon = ({ name }) => {
       return <IconFileText />;
     case 'Message':
       return <IconMessage />;
+    case 'Medium':
+      return <IconMedium />;
     default:
       return <IconExternal />;
   }

@@ -4,12 +4,27 @@ module.exports = {
   siteMetadata: {
     title: 'Yi-Yuan Lee',
     description:
-      '',
+      'Ian Lee, Ph.D. — Computational biologist and founder of Evoris Therapeutics and Duit. Building AI-driven tools for drug discovery and research.',
     siteUrl: 'https://liyiyuian.github.io/', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '@liyiyuian',
   },
   plugins: [
+    {
+      resolve: `gatsby-plugin-google-gtag`,
+      options: {
+        trackingIds: [
+          'G-YKC6MK86Y7',
+        ],
+        gtagConfig: {
+          anonymize_ip: true,
+          // Add any other `gtag` config here
+        },
+        pluginConfig: {
+          head: true, // puts the script in the <head>
+        },
+      },
+    },
     `gatsby-plugin-react-helmet`,
     `gatsby-plugin-styled-components`,
     `gatsby-plugin-image`,
@@ -29,7 +44,7 @@ module.exports = {
         icon: 'src/images/logo.png',
       },
     },
-    `gatsby-plugin-offline`,
+    // `gatsby-plugin-offline`,
     {
       resolve: `gatsby-source-filesystem`,
       options: {

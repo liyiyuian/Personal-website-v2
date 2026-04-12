@@ -60,13 +60,14 @@ const Contact = () => {
       <h2 className="title">Get In Touch</h2>
 
       <p>
-        I am currently pursuing my Ph.D. and seeking Co-Op or summer intern opportunities in 2025. Planned 
-        graduation date is 2026, followed by an industry position. If you have potential openings or know of suitable
-        organizations, please reach out via email. I'm eager to explore opportunities and contribute to your success.
+        I'm building an early-stage startup using AI to accelerate drug discovery for inflammatory bowel disease (IBD), lupus, and metabolic disorders. I'm looking for co-founders and collaborators who share the mission.
+      </p>
+      <p>
+        I also built <a href="https://duitapp.ai" target="_blank" rel="noreferrer">Duit</a>, an AI-powered research feed that helps researchers stay current with the latest publications. Whether you want to try it, join the team, or just chat about science, my inbox is always open.
       </p>
 
       <a className="email-link" href={`mailto:${email}`}>
-        Say Hello!!
+        Say Hello!
       </a>
     </StyledContactSection>
   );

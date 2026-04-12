@@ -1,9 +1,8 @@
 ---
-date: '1'
+date: '2'
 title: 'HypoRiPPAtlas'
 cover: './HyporippAtlas.png'
-filetext: 'https://www.nature.com/articles/s41467-023-39905-4'
-external: 'https://hyporippatlas.npanalysis.org'
+external: 'https://www.nature.com/articles/s41467-023-39905-4'
 tech:
   - Natural products discovery (RiPP)
   - Chemoinformatics

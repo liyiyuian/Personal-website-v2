@@ -266,7 +266,7 @@ const Menu = () => {
               </ol>
             )}
 
-            <a href="/Resume_241117.pdf" className="resume-link">
+            <a href="/20250926.pdf" className="resume-link">
               Resume
             </a>
           </nav>
