@@ -2,9 +2,9 @@ const config = require('./src/config');
 
 module.exports = {
   siteMetadata: {
-    title: 'Ian (Yi-Yuan) Lee, Ph.D. | Computational Biologist & Founder',
+    title: 'Ian (Yi-Yuan) Lee, Ph.D. | Computational Biologist',
     description:
-      'Ian Lee, Ph.D. — Computational biologist and co-founder of Evoris Therapeutics and Duit. Building AI-driven tools for drug discovery and research.',
+      'Ian Lee, Ph.D. — Computational biologist and creator of Evoris Therapeutics and Duit. Building AI-driven tools for drug discovery and research.',
     siteUrl: 'https://liyiyuian.github.io/', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '@liyiyuian',
