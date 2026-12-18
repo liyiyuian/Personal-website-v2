@@ -1,0 +1,13 @@
+# Dependencies and Gatsby's generated folders
+node_modules/
+.cache/
+public/
+
+# Editors and operating systems
+.DS_Store
+*.swp
+*~
+
+# Logs and local environment files
+*.log
+.env*

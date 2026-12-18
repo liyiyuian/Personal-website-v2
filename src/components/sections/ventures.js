@@ -5,6 +5,7 @@ import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 import { Icon } from '@components/icons';
+import { startNetBackground } from '@utils/net-background';
 import CurrentResearch from './current-research';
 
 const StyledVenturesSection = styled.section`
@@ -18,6 +19,8 @@ const StyledVenturesSection = styled.section`
 
 const StyledVenture = styled.li`
   ${({ theme }) => theme.mixins.boxShadow};
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   padding: 2rem 1.75rem 1.75rem;
@@ -52,6 +55,19 @@ const StyledVenture = styled.li`
         color: var(--green);
       }
     }
+  }
+
+  /* A moving background inside the card (Duit's network), under its content. */
+  .venture-net {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  > *:not(.venture-net) {
+    position: relative;
+    z-index: 1;
   }
 
   /* Top row, as on the template's project cards: the venture's own logo where
@@ -148,6 +164,21 @@ const StyledVenture = styled.li`
   }
 `;
 
+const NetBackground = () => {
+  const ref = useRef(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    if (!ref.current) {
+      return undefined;
+    }
+    const net = startNetBackground(ref.current, { animate: !prefersReducedMotion });
+    return () => net.destroy();
+  }, [prefersReducedMotion]);
+
+  return <div className="venture-net" ref={ref} aria-hidden="true" />;
+};
+
 const Ventures = () => {
   const data = useStaticQuery(graphql`
     query {
@@ -167,6 +198,7 @@ const Ventures = () => {
               ctaUrl
               tech
               logo
+              background
             }
             html
           }
@@ -199,10 +231,11 @@ const Ventures = () => {
       <ul className="ventures-grid">
         {ventures.map(({ node }, i) => {
           const { frontmatter, html } = node;
-          const { title, anchor, overline, tagline, url, cta, ctaUrl, tech, logo } = frontmatter;
+          const { title, anchor, overline, tagline, url, cta, ctaUrl, tech, logo, background } = frontmatter;
 
           return (
             <StyledVenture key={anchor || i} id={anchor} ref={el => (revealCards.current[i] = el)}>
+              {background === 'net' && <NetBackground />}
               <div className="venture-top">
                 {logo && (
                   <img className="venture-logo" src={logo} alt={`${title} logo`} height="36" loading="lazy" />

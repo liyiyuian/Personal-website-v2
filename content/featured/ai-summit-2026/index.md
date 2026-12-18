@@ -11,4 +11,4 @@ tech:
   - Reproducible analysis
 ---
 
-Poster at the Cornell Thought Summit *Adapting to Climate Uncertainty through AI-Enabled Microbial System Design*, with Ilana Brito. How we build a long-running agent workflow that analyzes public gut metagenomics data: a library of reviewed skills, an intention step that anchors the agent to the scientist's question, and a prepared environment where it runs end to end. The pilot results are unpublished and blurred here.
+Poster at the Cornell Thought Summit *Adapting to Climate Uncertainty through AI-Enabled Microbial System Design*. How we build a long-running agent workflow that analyzes public gut metagenomics data.

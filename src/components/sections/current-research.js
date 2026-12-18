@@ -41,6 +41,10 @@ const StyledProject = styled.li`
     font-size: var(--fz-lg);
     font-weight: 500;
     line-height: 1.35;
+
+    @media (max-width: 480px) {
+      font-size: 17px;
+    }
   }
 
   .description {
@@ -78,9 +82,8 @@ const StyledProject = styled.li`
     }
 
     .status {
-      font-family: var(--font-sans);
-      font-size: var(--fz-sm);
-      font-style: italic;
+      color: var(--green);
+      font-size: var(--fz-xs);
     }
   }
 `;

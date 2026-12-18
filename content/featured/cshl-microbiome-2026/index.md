@@ -12,4 +12,4 @@ tech:
   - Experimental validation
 ---
 
-Poster at *Microbiome 2026*, Cold Spring Harbor Laboratory. A structure-guided AlphaFold3 screen for protein-protein interactions between gut commensal and human proteins, with experimental validation of selected interactions. The manuscript is under review.
+Poster at *Microbiome 2026*, Cold Spring Harbor Laboratory. A structure-guided screen for protein-protein interactions between gut commensal and human proteins, with experimental validation of selected interactions.

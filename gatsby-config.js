@@ -4,7 +4,7 @@ module.exports = {
   siteMetadata: {
     title: 'Ian (Yi-Yuan) Lee, Ph.D. | Computational Biologist',
     description:
-      'Ian Lee, Ph.D. — Computational biologist and creator of Evoris Therapeutics and Duit. Building AI-driven tools for drug discovery and research.',
+      'Ian (Yi-Yuan) Lee, Ph.D., computational biologist at Cornell University. I develop protein drugs and build AI tools, including agentic systems for biological discovery.',
     siteUrl: 'https://liyiyuian.github.io/', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '@liyiyuian',
@@ -57,13 +57,6 @@ module.exports = {
       options: {
         name: 'content',
         path: `${__dirname}/content/`,
-      },
-    },
-    {
-      resolve: `gatsby-source-filesystem`,
-      options: {
-        name: `posts`,
-        path: `${__dirname}/content/posts`,
       },
     },
     {

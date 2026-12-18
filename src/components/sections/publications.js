@@ -90,7 +90,7 @@ const StyledPublicationsSection = styled.section`
     margin: 36px 0 4px;
     color: var(--green);
     font-family: var(--font-mono);
-    font-size: var(--fz-sm);
+    font-size: var(--fz-xs);
     font-weight: 400;
   }
 

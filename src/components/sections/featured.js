@@ -138,7 +138,7 @@ const StyledProject = styled.li`
 
   .project-title {
     color: var(--lightest-slate);
-    font-size: clamp(24px, 5vw, 28px);
+    font-size: clamp(24px, 4vw, 28px);
 
     @media (min-width: 768px) {
       margin: 0 0 20px;
@@ -172,7 +172,8 @@ const StyledProject = styled.li`
     border-radius: var(--border-radius);
     background-color: var(--light-navy);
     color: var(--light-slate);
-    font-size: var(--fz-lg);
+    font-size: var(--fz-md);
+    line-height: 1.55;
 
     @media (max-width: 768px) {
       /* Static, so a tap on the text reaches the card's link beneath it. */
@@ -184,10 +185,6 @@ const StyledProject = styled.li`
       &:hover {
         box-shadow: none;
       }
-    }
-    @media (max-width: 480px) {
-      font-size: var(--fz-md);
-      line-height: 1.5;
     }
 
     a {
@@ -213,7 +210,7 @@ const StyledProject = styled.li`
       margin: 0 20px 5px 0;
       color: var(--light-slate);
       font-family: var(--font-mono);
-      font-size: var(--fz-xs);
+      font-size: var(--fz-xxs);
       white-space: nowrap;
     }
 

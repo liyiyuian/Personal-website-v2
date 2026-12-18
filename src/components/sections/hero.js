@@ -105,9 +105,9 @@ const Hero = () => {
     <>
       <p>I am a Postdoc in{' '}
         <a href="https://medium.com/@CompXBio/what-is-computational-biology-20edf18611a8">Computational Biology</a>,{' '}
-        <a href="https://eship.cornell.edu/life-sciences-technology-innovation-fellowship-cohort-2024-25/">Life Sciences Technology Innovation Fellow</a>,{' '}
+        <a href="https://eship.cornell.edu/life-sciences-technology-innovation-fellowship-cohort-2024-25/">Life Sciences Technology Innovation Fellow</a> (2024),{' '}
         <a href="https://ai.cornell.edu/research/copair/">CoPAIR Fellow</a>,{' '}
-        and <a href="https://cvg.cornell.edu/scholars.php">CVG Distinguished Scholar</a>{' '} at Cornell University.
+        and <a href="https://cvg.cornell.edu/scholars.php">CVG Distinguished Scholar</a> (2024){' '} at Cornell University.
       </p>
     </>
   );
