@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import styled, { ThemeProvider } from 'styled-components';
 import { Head, Loader, Nav, Social, Email, Footer } from '@components';
 import { GlobalStyle, theme } from '@styles';
+import { IntroContext } from '@hooks';
 
 const StyledContent = styled.div`
   display: flex;
@@ -13,6 +14,13 @@ const StyledContent = styled.div`
 const Layout = ({ children, location }) => {
   const isHome = location.pathname === '/';
   const [isLoading, setIsLoading] = useState(isHome);
+  const [introPhase, setIntroPhase] = useState('static');
+
+  // The loader reports whether it played: if so, the entrance animates in.
+  const finishLoading = played => {
+    setIsLoading(false);
+    setIntroPhase(played ? 'enter' : 'static');
+  };
 
   // Sets target="_blank" rel="noopener noreferrer" on external links
   const handleExternalLinks = () => {
@@ -58,9 +66,13 @@ const Layout = ({ children, location }) => {
             Skip to Content
           </a>
 
-          {isLoading && isHome ? (
-            <Loader finishLoading={() => setIsLoading(false)} />
-          ) : (
+          {/* The content is always rendered, so it is in the page's HTML; on the
+              home page the intro loader lies over it while it plays. */}
+          {isLoading && isHome && (
+            <Loader onStart={() => setIntroPhase('waiting')} finishLoading={finishLoading} />
+          )}
+
+          <IntroContext.Provider value={isHome ? introPhase : 'static'}>
             <StyledContent>
               <Nav isHome={isHome} />
               <Social isHome={isHome} />
@@ -71,7 +83,7 @@ const Layout = ({ children, location }) => {
                 <Footer />
               </div>
             </StyledContent>
-          )}
+          </IntroContext.Provider>
         </ThemeProvider>
       </div>
     </>

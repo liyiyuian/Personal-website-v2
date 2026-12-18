@@ -31,10 +31,10 @@ const variables = css`
     --fz-heading: 32px;
 
     --border-radius: 4px;
-    --nav-height: 100px;
-    --nav-scroll-height: 70px;
+    --nav-height: 72px;
+    --nav-scroll-height: 56px;
 
-    --tab-height: 42px;
+    --tab-height: 44px;
     --tab-width: 120px;
 
     --easing: cubic-bezier(0.645, 0.045, 0.355, 1);
@@ -47,6 +47,14 @@ const variables = css`
     --ham-after: bottom 0.1s ease-in 0.25s, transform 0.22s cubic-bezier(0.55, 0.055, 0.675, 0.19);
     --ham-after-active: bottom 0.1s ease-out,
       transform 0.22s cubic-bezier(0.215, 0.61, 0.355, 1) 0.12s;
+  }
+
+  /* A thinner bar on phones and small tablets. */
+  @media (max-width: 768px) {
+    :root {
+      --nav-height: 48px;
+      --nav-scroll-height: 48px;
+    }
   }
 `;
 

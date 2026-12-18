@@ -3,6 +3,13 @@ import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet';
 import { useLocation } from '@reach/router';
 import { useStaticQuery, graphql } from 'gatsby';
+import CalibreRegular from '@fonts/Calibre/Calibre-Regular.woff2';
+import CalibreMedium from '@fonts/Calibre/Calibre-Medium.woff2';
+import CalibreSemibold from '@fonts/Calibre/Calibre-Semibold.woff2';
+import SFMonoRegular from '@fonts/SFMono/SFMono-Regular.woff2';
+
+// Fetched with the page, so text is not held back while the CSS finds them.
+const PRELOADED_FONTS = [CalibreRegular, CalibreMedium, CalibreSemibold, SFMonoRegular];
 
 // https://www.gatsbyjs.com/docs/add-seo-component/
 
@@ -43,6 +50,10 @@ const Head = ({ title, description, image }) => {
   return (
     <Helmet title={title} defaultTitle={seo.title} titleTemplate={`%s | ${defaultTitle}`}>
       <html lang="en" />
+
+      {PRELOADED_FONTS.map(href => (
+        <link key={href} rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href={href} />
+      ))}
 
       <meta name="description" content={seo.description} />
       <meta name="keywords" content="Ian Lee, Yi-Yuan Lee, computational biology, protein drug design, Evoris Therapeutics, Duit, AI drug discovery, protein-protein interactions, IBD therapeutics, research feed, Cornell University" />

@@ -5,7 +5,7 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled, { css } from 'styled-components';
 import { navLinks } from '@config';
 import { loaderDelay } from '@utils';
-import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
+import { useScrollDirection, usePrefersReducedMotion, useIntroPhase } from '@hooks';
 import { Menu } from '@components';
 import { IconLogo, IconHex } from '@components/icons';
 
@@ -21,6 +21,7 @@ const StyledHeader = styled.header`
   filter: none !important;
   pointer-events: auto !important;
   user-select: auto !important;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   transition: var(--transition);
 
@@ -40,6 +41,11 @@ const StyledHeader = styled.header`
         transform: translateY(0px);
         background-color: rgba(10, 25, 47, 0.25);
         box-shadow: 0 10px 30px -10px var(--navy-shadow);
+
+        /* On phones the text scrolls right under the bar: keep it readable. */
+        @media (max-width: 768px) {
+          background-color: rgba(10, 25, 47, 0.85);
+        }
       `};
 
     ${props =>
@@ -71,6 +77,11 @@ const StyledNav = styled.nav`
       height: 42px;
       position: relative;
       z-index: 1;
+
+      @media (max-width: 768px) {
+        width: 34px;
+        height: 34px;
+      }
 
       .hex-container {
         position: absolute;
@@ -142,40 +153,34 @@ const StyledLinks = styled.div`
       }
     }
   }
-
-  .resume-button {
-    ${({ theme }) => theme.mixins.smallButton};
-    margin-left: 15px;
-    font-size: var(--fz-xs);
-  }
 `;
 
 const Nav = ({ isHome }) => {
   const [isMounted, setIsMounted] = useState(!isHome);
-  const scrollDirection = useScrollDirection('down');
+  // A 10px threshold, so a finger's wobble does not flick the bar in and out.
+  const scrollDirection = useScrollDirection({ initialDirection: 'down', thresholdPixels: 10 });
   const [scrolledToTop, setScrolledToTop] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const introPhase = useIntroPhase();
+  // Shown as rendered, or animated in after the intro (see useIntroPhase).
+  const isStatic = prefersReducedMotion || introPhase === 'static';
 
   const handleScroll = () => {
     setScrolledToTop(window.pageYOffset < 50);
   };
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    const timeout = setTimeout(() => {
-      setIsMounted(true);
-    }, 100);
-
     window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      clearTimeout(timeout);
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (introPhase !== 'enter' || prefersReducedMotion) {
+      return undefined;
+    }
+    const timeout = setTimeout(() => setIsMounted(true), 100);
+    return () => clearTimeout(timeout);
+  }, [introPhase]);
 
   const timeout = isHome ? loaderDelay : 0;
   const fadeClass = isHome ? 'fade' : '';
@@ -205,16 +210,10 @@ const Nav = ({ isHome }) => {
     </div>
   );
 
-  const ResumeLink = (
-    <a className="resume-button" href="/20250926.pdf" target="_blank" rel="noopener noreferrer">
-      Resume
-    </a>
-  );
-
   return (
     <StyledHeader scrollDirection={scrollDirection} scrolledToTop={scrolledToTop}>
       <StyledNav>
-        {prefersReducedMotion ? (
+        {isStatic ? (
           <>
             {Logo}
 
@@ -227,7 +226,6 @@ const Nav = ({ isHome }) => {
                     </li>
                   ))}
               </ol>
-              <div>{ResumeLink}</div>
             </StyledLinks>
 
             <Menu />
@@ -256,16 +254,6 @@ const Nav = ({ isHome }) => {
                     ))}
                 </TransitionGroup>
               </ol>
-
-              <TransitionGroup component={null}>
-                {isMounted && (
-                  <CSSTransition classNames={fadeDownClass} timeout={timeout}>
-                    <div style={{ transitionDelay: `${isHome ? navLinks.length * 100 : 0}ms` }}>
-                      {ResumeLink}
-                    </div>
-                  </CSSTransition>
-                )}
-              </TransitionGroup>
             </StyledLinks>
 
             <TransitionGroup component={null}>

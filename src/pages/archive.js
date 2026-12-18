@@ -101,7 +101,7 @@ const StyledTableContainer = styled.div`
         font-family: var(--font-mono);
         line-height: 1.5;
         .separator {
-          margin: 0 5px;
+          margin: 0 5px 0 0;
         }
         span {
           display: inline-block;
@@ -196,7 +196,7 @@ const ArchivePage = ({ location, data }) => {
                             <span key={i}>
                               {item}
                               {''}
-                              {i !== tech.length - 1 && <span className="separator">&middot;</span>}
+                              {i !== tech.length - 1 && <span className="separator">,</span>}
                             </span>
                           ))}
                       </td>

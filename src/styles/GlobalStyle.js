@@ -12,6 +12,20 @@ const GlobalStyle = createGlobalStyle`
     box-sizing: border-box;
     width: 100%;
     scroll-behavior: smooth;
+    /* Stop iOS enlarging text when a phone turns sideways. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+
+    /* Set before the first paint when the intro will not play (gatsby-ssr.js). */
+    &.intro-skip {
+      .loader {
+        display: none;
+      }
+
+      body.hidden {
+        overflow: auto;
+      }
+    }
   }
 
   *,
@@ -145,15 +159,11 @@ const GlobalStyle = createGlobalStyle`
 
   section {
     margin: 0 auto;
-    padding: 100px 0;
+    padding: clamp(60px, 9vw, 100px) 0;
     max-width: 1000px;
 
-    @media (max-width: 768px) {
-      padding: 80px 0;
-    }
-
     @media (max-width: 480px) {
-      padding: 60px 0;
+      padding: 48px 0;
     }
   }
 
@@ -186,6 +196,10 @@ const GlobalStyle = createGlobalStyle`
     margin: 10px 0 40px;
     width: 100%;
     font-size: clamp(26px, 5vw, var(--fz-heading));
+
+    @media (max-width: 480px) {
+      margin: 10px 0 28px;
+    }
     white-space: nowrap;
 
     &:before {

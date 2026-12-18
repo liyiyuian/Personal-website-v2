@@ -12,11 +12,18 @@ const button = css`
   padding: 1.25rem 1.75rem;
   transition: var(--transition);
 
-  &:hover,
   &:focus-visible {
     outline: none;
     box-shadow: 4px 4px 0 0 var(--green);
     transform: translate(-5px, -5px);
+  }
+  /* Hover only where there is a pointer: on touch it sticks after a tap. */
+  @media (hover: hover) {
+    &:hover {
+      outline: none;
+      box-shadow: 4px 4px 0 0 var(--green);
+      transform: translate(-5px, -5px);
+    }
   }
   &:after {
     display: none !important;
@@ -44,10 +51,16 @@ const mixins = {
     position: relative;
     transition: var(--transition);
 
-    &:hover,
     &:focus-visible {
       color: var(--green);
       outline: 0;
+    }
+    /* Hover only where there is a pointer: on touch it sticks after a tap. */
+    @media (hover: hover) {
+      &:hover {
+        color: var(--green);
+        outline: 0;
+      }
     }
   `,
 
@@ -57,7 +70,6 @@ const mixins = {
     color: var(--green);
     transition: var(--transition);
 
-    &:hover,
     &:focus-visible {
       color: var(--green);
       outline: 0;
@@ -67,6 +79,20 @@ const mixins = {
       & > * {
         color: var(--green) !important;
         transition: var(--transition);
+      }
+    }
+    /* Hover only where there is a pointer: on touch it sticks after a tap. */
+    @media (hover: hover) {
+      &:hover {
+        color: var(--green);
+        outline: 0;
+        &:after {
+          width: 100%;
+        }
+        & > * {
+          color: var(--green) !important;
+          transition: var(--transition);
+        }
       }
     }
     &:after {
@@ -98,11 +124,18 @@ const mixins = {
     text-decoration: none;
     transition: var(--transition);
 
-    &:hover,
     &:focus-visible {
       outline: none;
       box-shadow: 3px 3px 0 0 var(--green);
       transform: translate(-4px, -4px);
+    }
+    /* Hover only where there is a pointer: on touch it sticks after a tap. */
+    @media (hover: hover) {
+      &:hover {
+        outline: none;
+        box-shadow: 3px 3px 0 0 var(--green);
+        transform: translate(-4px, -4px);
+      }
     }
     &:after {
       display: none !important;
@@ -121,11 +154,18 @@ const mixins = {
     text-decoration: none;
     transition: var(--transition);
 
-    &:hover,
     &:focus-visible {
       outline: none;
       box-shadow: 4px 4px 0 0 var(--green);
       transform: translate(-5px, -5px);
+    }
+    /* Hover only where there is a pointer: on touch it sticks after a tap. */
+    @media (hover: hover) {
+      &:hover {
+        outline: none;
+        box-shadow: 4px 4px 0 0 var(--green);
+        transform: translate(-5px, -5px);
+      }
     }
     &:after {
       display: none !important;
@@ -136,9 +176,14 @@ const mixins = {
     box-shadow: 0 10px 30px -15px var(--navy-shadow);
     transition: var(--transition);
 
-    &:hover,
     &:focus-visible {
       box-shadow: 0 20px 30px -15px var(--navy-shadow);
+    }
+    /* Hover only where there is a pointer: on touch it sticks after a tap. */
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: 0 20px 30px -15px var(--navy-shadow);
+      }
     }
   `,
 

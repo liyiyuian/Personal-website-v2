@@ -13,46 +13,25 @@ const StyledAboutSection = styled.section`
     grid-template-columns: 3fr 2fr;
     grid-gap: 50px;
 
+    /* On phones and small tablets the photo comes first, then the text. */
     @media (max-width: 768px) {
-      display: block;
+      display: flex;
+      flex-direction: column;
     }
   }
 `;
-const StyledText = styled.div`
-  ul.skills-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 200px));
-    grid-gap: 0 10px;
-    padding: 0;
-    margin: 20px 0 0 0;
-    overflow: hidden;
-    list-style: none;
-
-    li {
-      position: relative;
-      margin-bottom: 10px;
-      padding-left: 20px;
-      font-family: var(--font-mono);
-      font-size: var(--fz-xs);
-
-      &:before {
-        content: '▹';
-        position: absolute;
-        left: 0;
-        color: var(--green);
-        font-size: var(--fz-sm);
-        line-height: 12px;
-      }
-    }
-  }
-`;
+const StyledText = styled.div``;
 const StyledPic = styled.div`
   position: relative;
   max-width: 300px;
 
   @media (max-width: 768px) {
-    margin: 50px auto 0;
+    order: -1;
+    margin: 0 auto 44px;
     width: 70%;
+  }
+  @media (max-width: 480px) {
+    width: 56%;
   }
 
   .wrapper {
@@ -63,18 +42,20 @@ const StyledPic = styled.div`
     border-radius: var(--border-radius);
     background-color: var(--green);
 
-    &:hover,
-    &:focus {
-      outline: 0;
-      transform: translate(-4px, -4px);
+    /* Hover only where there is a pointer: on touch it sticks after a tap. */
+    @media (hover: hover) {
+      &:hover {
+        outline: 0;
+        transform: translate(-4px, -4px);
 
-      &:after {
-        transform: translate(8px, 8px);
-      }
+        &:after {
+          transform: translate(8px, 8px);
+        }
 
-      .img {
-        filter: none;
-        mix-blend-mode: normal;
+        .img {
+          filter: none;
+          mix-blend-mode: normal;
+        }
       }
     }
 
@@ -113,6 +94,33 @@ const StyledPic = styled.div`
   }
 `;
 
+// The flag of Taiwan, drawn here: the emoji shows as the letters "TW" on
+// systems without flag emoji (Windows, most Linux desktops).
+const SUN_RAYS = Array.from({ length: 24 }, (_, i) => {
+  const radius = i % 2 === 0 ? 30 : 16;
+  const angle = (Math.PI / 12) * i - Math.PI / 2;
+  return `${(60 + radius * Math.cos(angle)).toFixed(2)},${(40 + radius * Math.sin(angle)).toFixed(2)}`;
+}).join(' ');
+
+const StyledFlag = styled.svg`
+  display: inline-block;
+  width: 1.35em;
+  height: 0.9em;
+  margin-left: 0.15em;
+  border-radius: 2px;
+  vertical-align: -0.05em;
+`;
+
+const TaiwanFlag = () => (
+  <StyledFlag viewBox="0 0 240 160" role="img" aria-label="flag of Taiwan">
+    <rect width="240" height="160" fill="#fe0000" />
+    <rect width="120" height="80" fill="#000095" />
+    <polygon points={SUN_RAYS} fill="#fff" />
+    <circle cx="60" cy="40" r="17" fill="#000095" />
+    <circle cx="60" cy="40" r="15" fill="#fff" />
+  </StyledFlag>
+);
+
 const About = () => {
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -125,8 +133,6 @@ const About = () => {
     sr.reveal(revealContainer.current, srConfig());
   }, []);
 
-  const skills = ['Python/PyTorch/R', 'C/C++/Rust', 'Bash/AWK', 'NeoVIM \u2665', 'Latex/Markdown \u2665', 'Entrepreneurship'];
-
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
       <h2 className="numbered-heading">About Me</h2>
@@ -135,25 +141,27 @@ const About = () => {
         <StyledText>
           <div>
             <p>
-              Hi, I'm Ian (Hokkien: Lí I̍k-uán; Mandarin: Yi-Yuan Lee), proudly born and raised in Taiwan 🇹🇼.
+              Hi, I'm Ian (Hokkien: Lí I̍k-uán; Mandarin: Yi-Yuan Lee), proudly born and raised in Taiwan <TaiwanFlag />.
             </p>
             <p>
-              My research focuses on developing deep learning algorithms for
-              biomarker-drug discovery through cross-species protein-protein interactions, and single-cell RNA sequencing analysis with Professor{' '}
-              <a href='https://www.britolab.org/'>Ilana Brito</a> at Cornell University.
+              I'm a Postdoctoral Associate with Professor{' '}
+              <a href="https://www.britolab.org/">Ilana Brito</a> at Cornell University, where I
+              earned my Ph.D. in{' '}
+              <a href="https://cals.cornell.edu/computational-biology">Computational Biology</a>. I
+              build AI-driven systems and agentic systems for biological discovery, including
+              structure prediction and protein language models in discovering commensal-host
+              protein interactions, Perturb-seq and metagenomics data analysis.
+            </p>
+            <p>
               Previously, I worked with Professor{' '}<a href='https://mohimanilab.cbd.cmu.edu/'>Hosein Mohimani</a> at Carnegie Mellon University, where I built{' '}
               <a href='https://www.nature.com/articles/s41467-023-39905-4'>HypoRiPPAtlas</a> (<i>Nature Communications, 2023</i>), a computational platform for discovering bioactive natural products.
             </p>
             <p>
-              I'm translating my PPI research into real-world therapeutics through Evoris Therapeutics, where we design next-generation protein drugs for IBD, lupus, and metabolic disorders.
-              On the side, I built <a href='https://duitapp.ai'>Duit</a>, an AI-powered research feed that helps researchers stay on top of new publications, born from my own frustration with keeping up across hundreds of journals.
+              Now I'm translating this PPI research into protein therapeutics at{' '}
+              <a href="#evoris">Evoris Therapeutics</a>, and on the side I built{' '}
+              <a href="#duit">Duit</a> to help researchers keep up with new publications.
             </p>
-            <p>Here are tools I use and LOVE for research:</p>
           </div>
-
-          <ul className="skills-list">
-            {skills && skills.map((skill, i) => <li key={i}>{skill}</li>)}
-          </ul>
         </StyledText>
 
         <StyledPic>
@@ -161,8 +169,9 @@ const About = () => {
             <StaticImage
               className="img"
               src="../../images/profile.jpg"
-              width={500}
-              quality={95}
+              width={300}
+              quality={80}
+              sizes="(max-width: 768px) 70vw, 300px"
               formats={['AUTO', 'WEBP', 'AVIF']}
               alt="Headshot"
             />

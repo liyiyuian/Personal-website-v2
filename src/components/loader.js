@@ -5,6 +5,24 @@ import anime from 'animejs';
 import styled from 'styled-components';
 import { IconLoader } from '@components/icons';
 
+// The intro plays once per browser session; later visits go straight to content.
+const INTRO_SEEN_KEY = 'introSeen';
+
+const introAlreadySeen = () => {
+  try {
+    if (window.sessionStorage.getItem(INTRO_SEEN_KEY)) {
+      return true;
+    }
+    window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+  } catch (e) {
+    // Storage can be unavailable (e.g. some private modes); just play the intro.
+  }
+  return false;
+};
+
+const prefersReducedMotion = () =>
+  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const StyledLoader = styled.div`
   ${({ theme }) => theme.mixins.flexCenter};
   position: fixed;
@@ -36,39 +54,39 @@ const StyledLoader = styled.div`
   }
 `;
 
-const Loader = ({ finishLoading }) => {
+const Loader = ({ onStart, finishLoading }) => {
   const [isMounted, setIsMounted] = useState(false);
 
   const animate = () => {
     const loader = anime.timeline({
-      complete: () => finishLoading(),
+      complete: () => finishLoading(true),
     });
 
     loader
       .add({
         targets: '#logo path',
-        delay: 300,
-        duration: 1500,
+        delay: 50,
+        duration: 550,
         easing: 'easeInOutQuart',
         strokeDashoffset: [anime.setDashoffset, 0],
       })
       .add({
         targets: '#logo #I',
-        duration: 700,
+        duration: 250,
         easing: 'easeInOutQuart',
         opacity: 1,
       })
       .add({
         targets: '#logo',
-        delay: 500,
-        duration: 300,
+        delay: 150,
+        duration: 200,
         easing: 'easeInOutQuart',
         opacity: 0,
         scale: 0.1,
       })
       .add({
         targets: '.loader',
-        duration: 200,
+        duration: 150,
         easing: 'easeInOutQuart',
         opacity: 0,
         zIndex: -1,
@@ -76,6 +94,11 @@ const Loader = ({ finishLoading }) => {
   };
 
   useEffect(() => {
+    if (introAlreadySeen() || prefersReducedMotion()) {
+      finishLoading(false);
+      return;
+    }
+    onStart();
     const timeout = setTimeout(() => setIsMounted(true), 10);
     animate();
     return () => clearTimeout(timeout);
@@ -93,6 +116,7 @@ const Loader = ({ finishLoading }) => {
 };
 
 Loader.propTypes = {
+  onStart: PropTypes.func.isRequired,
   finishLoading: PropTypes.func.isRequired,
 };
 

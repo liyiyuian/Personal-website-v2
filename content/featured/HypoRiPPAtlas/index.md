@@ -3,6 +3,7 @@ date: '2'
 title: 'HypoRiPPAtlas'
 cover: './HyporippAtlas.png'
 external: 'https://www.nature.com/articles/s41467-023-39905-4'
+overline: 'Nature Communications, 2023'
 tech:
   - Natural products discovery (RiPP)
   - Chemoinformatics

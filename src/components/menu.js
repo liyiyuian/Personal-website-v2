@@ -2,9 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'gatsby';
 import styled from 'styled-components';
-import { navLinks } from '@config';
+import { navLinks, socialMedia } from '@config';
 import { KEY_CODES } from '@utils';
 import { useOnClickOutside } from '@hooks';
+import { Icon } from '@components/icons';
 
 const StyledMenu = styled.div`
   display: none;
@@ -21,8 +22,8 @@ const StyledHamburgerButton = styled.button`
     ${({ theme }) => theme.mixins.flexCenter};
     position: relative;
     z-index: 10;
-    margin-right: -15px;
-    padding: 15px;
+    margin-right: -12px;
+    padding: 12px;
     border: 0;
     background-color: transparent;
     color: inherit;
@@ -97,8 +98,16 @@ const StyledSidebar = styled.aside`
     padding: 50px 10px;
     width: min(75vw, 400px);
     height: 100vh;
+    height: 100dvh;
+    /* Centred by the nav's auto margins, which fall back to the top when the
+       menu is taller than the screen (a phone held sideways), and scrolls. */
+    align-items: flex-start;
+    overflow-y: auto;
     outline: 0;
-    background-color: var(--light-navy);
+    /* Semi-transparent and blurred, like the navbar. */
+    background-color: rgba(10, 25, 47, 0.85);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     box-shadow: -10px 0px 30px -15px var(--navy-shadow);
     z-index: 9;
     transform: translateX(${props => (props.menuOpen ? 0 : 100)}vw);
@@ -106,9 +115,47 @@ const StyledSidebar = styled.aside`
     transition: var(--transition);
   }
 
+  .menu-social {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 36px 0 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: block;
+      padding: 10px;
+      color: var(--light-slate);
+
+      svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      &:focus-visible {
+        color: var(--green);
+      }
+      @media (hover: hover) {
+        &:hover {
+          color: var(--green);
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) and (max-height: 480px) {
+    padding: 16px 10px;
+
+    ol li {
+      margin-bottom: 0;
+    }
+  }
+
   nav {
     ${({ theme }) => theme.mixins.flexBetween};
     width: 100%;
+    margin: auto 0;
     flex-direction: column;
     color: var(--lightest-slate);
     font-family: var(--font-mono);
@@ -145,13 +192,6 @@ const StyledSidebar = styled.aside`
       width: 100%;
       padding: 3px 20px 20px;
     }
-  }
-
-  .resume-link {
-    ${({ theme }) => theme.mixins.bigButton};
-    padding: 18px 50px;
-    margin: 10% auto 0;
-    width: max-content;
   }
 `;
 
@@ -266,9 +306,17 @@ const Menu = () => {
               </ol>
             )}
 
-            <a href="/20250926.pdf" className="resume-link">
-              Resume
-            </a>
+            {socialMedia && (
+              <ul className="menu-social">
+                {socialMedia.map(({ url, name }) => (
+                  <li key={name}>
+                    <a href={url} aria-label={name} target="_blank" rel="noreferrer">
+                      <Icon name={name} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </nav>
         </StyledSidebar>
       </div>

@@ -2,11 +2,13 @@
 date: '2023-01-02'
 title: 'Diversity, Equity and Inclusion'
 tech:
-  - DEI 
+  - DEI
   - Volunteer
 company: 'Ithaca, NY'
-showInProjects: true 
+showInProjects: true
 tag: 'dei'
 ---
-- Volunteered in Expanding Your Horizons (EYH) Cornell, 2023. （<a href="https://www.eyh.cornell.edu/">website</a>）
-- Mentored undergraduate mentees from diverse backgrounds in graduate school application. "Consider Cornell", Fall 2022.
+
+- Mentored 7 undergraduate, 3 graduate, and 5 rotation students at Cornell, Carnegie Mellon, and Academia Sinica, on projects from protein design and single-cell analysis to wet-lab techniques.
+- Volunteered at [Expanding Your Horizons (EYH) Cornell](https://www.eyh.cornell.edu/), 2023.
+- Mentored undergraduates from diverse backgrounds on graduate school applications through "Consider Cornell", Fall 2022.

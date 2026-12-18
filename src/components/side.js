@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
 import { loaderDelay } from '@utils';
-import { usePrefersReducedMotion } from '@hooks';
+import { usePrefersReducedMotion, useIntroPhase } from '@hooks';
 
 const StyledSideElement = styled.div`
   width: 40px;
@@ -27,18 +27,21 @@ const StyledSideElement = styled.div`
 const Side = ({ children, isHome, orientation }) => {
   const [isMounted, setIsMounted] = useState(!isHome);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const introPhase = useIntroPhase();
+  // Shown as rendered, or animated in after the intro (see useIntroPhase).
+  const isStatic = prefersReducedMotion || introPhase === 'static';
 
   useEffect(() => {
-    if (!isHome || prefersReducedMotion) {
-      return;
+    if (!isHome || introPhase !== 'enter' || prefersReducedMotion) {
+      return undefined;
     }
     const timeout = setTimeout(() => setIsMounted(true), loaderDelay);
     return () => clearTimeout(timeout);
-  }, []);
+  }, [introPhase]);
 
   return (
     <StyledSideElement orientation={orientation}>
-      {prefersReducedMotion ? (
+      {isStatic ? (
         <>{children}</>
       ) : (
         <TransitionGroup component={null}>

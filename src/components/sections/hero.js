@@ -1,32 +1,24 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
 import { navDelay, loaderDelay } from '@utils';
-import { usePrefersReducedMotion } from '@hooks';
+import { usePrefersReducedMotion, useIntroPhase } from '@hooks';
+import { startCellsBackground } from '@utils/cells-background';
+
 
 const StyledHeroSection = styled.section`
   ${({ theme }) => theme.mixins.flexCenter};
   flex-direction: column;
   align-items: flex-start;
   min-height: 100vh;
-  height: 100vh;
-  padding: 0;
+  min-height: min(100svh, 900px);
+  padding: var(--nav-height) 0 60px;
   position: relative;
 
   @media (max-height: 700px) and (min-width: 700px), (max-width: 360px) {
     height: auto;
     padding-top: var(--nav-height);
-  }
-
-  .vanta-bg {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
   }
 
   > div {
@@ -56,73 +48,55 @@ const StyledHeroSection = styled.section`
     margin: 20px 0 0;
     max-width: 540px;
   }
+`;
 
-  .cta-links {
-    display: flex;
-    gap: 15px;
-    margin-top: 50px;
-
-    @media (max-width: 768px) {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
-
-  .email-link {
-    ${({ theme }) => theme.mixins.bigButton};
-  }
+// The cells background, fixed behind the whole page. It lives at the end of
+// <body>, outside the page content: opening the menu blurs that content, and a
+// blur would re-anchor a fixed element to the content's box and stretch it.
+const StyledBackground = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
 `;
 
 const Hero = () => {
   const [isMounted, setIsMounted] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
-  const vantaRef = useRef(null);
-  const vantaEffect = useRef(null);
+  const introPhase = useIntroPhase();
+  // Shown as rendered, or animated in after the intro (see useIntroPhase).
+  const isStatic = prefersReducedMotion || introPhase === 'static';
+  // The element the background draws into, once it is in the page.
+  const [backgroundEl, setBackgroundEl] = useState(null);
+  const [canPortal, setCanPortal] = useState(false);
+  useEffect(() => setCanPortal(true), []);
+
+  // The cells background: animated, or one still frame for reduced motion.
+  useEffect(() => {
+    if (!backgroundEl) {
+      return undefined;
+    }
+    const background = startCellsBackground(backgroundEl, {
+      color1: 0x0a192f,
+      color2: 0x112240,
+      size: 1.5,
+      speed: 2.0,
+      animate: !prefersReducedMotion,
+    });
+    return () => background.destroy();
+  }, [backgroundEl, prefersReducedMotion]);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      return;
+    if (introPhase !== 'enter' || prefersReducedMotion) {
+      return undefined;
     }
-
     const timeout = setTimeout(() => setIsMounted(true), navDelay);
-
-    const loadVanta = () => {
-      const threeScript = document.createElement('script');
-      threeScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js';
-      threeScript.onload = () => {
-        const vantaScript = document.createElement('script');
-        vantaScript.src = 'https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.cells.min.js';
-        vantaScript.onload = () => {
-          if (window.VANTA && vantaRef.current) {
-            vantaEffect.current = window.VANTA.CELLS({
-              el: vantaRef.current,
-              mouseControls: true,
-              touchControls: true,
-              gyroControls: false,
-              minHeight: 200.0,
-              minWidth: 200.0,
-              scale: 1.0,
-              color1: 0x0a192f,
-              color2: 0x112240,
-              size: 1.5,
-              speed: 2.0,
-            });
-          }
-        };
-        document.head.appendChild(vantaScript);
-      };
-      document.head.appendChild(threeScript);
-    };
-
-    loadVanta();
-
-    return () => {
-      clearTimeout(timeout);
-      if (vantaEffect.current) {
-        vantaEffect.current.destroy();
-      }
-    };
-  }, []);
+    return () => clearTimeout(timeout);
+  }, [introPhase]);
 
   const one = <h1>Hi, my name is</h1>;
   const two = <h2 className="big-heading">Ian Lee</h2>;
@@ -132,31 +106,18 @@ const Hero = () => {
       <p>I am a Postdoc in{' '}
         <a href="https://medium.com/@CompXBio/what-is-computational-biology-20edf18611a8">Computational Biology</a>,{' '}
         <a href="https://eship.cornell.edu/life-sciences-technology-innovation-fellowship-cohort-2024-25/">Life Sciences Technology Innovation Fellow</a>,{' '}
+        <a href="https://ai.cornell.edu/research/copair/">CoPAIR Fellow</a>,{' '}
         and <a href="https://cvg.cornell.edu/scholars.php">CVG Distinguished Scholar</a>{' '} at Cornell University.
       </p>
     </>
   );
-  const five = (
-    <div className="cta-links">
-      <span className="email-link">
-        Evoris Therapeutics
-      </span>
-      <a
-        className="email-link"
-        href="https://duitapp.ai"
-        target="_blank"
-        rel="noreferrer">
-        Duit — Read what matters
-      </a>
-    </div>
-  );
 
-  const items = [one, two, three, four, five];
+  const items = [one, two, three, four];
 
   return (
     <StyledHeroSection>
-      <div className="vanta-bg" ref={vantaRef} />
-      {prefersReducedMotion ? (
+      {canPortal && createPortal(<StyledBackground ref={setBackgroundEl} />, document.body)}
+      {isStatic ? (
         <>
           {items.map((item, i) => (
             <div key={i}>{item}</div>

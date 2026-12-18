@@ -7,6 +7,34 @@
 const path = require('path');
 const _ = require('lodash');
 
+// Declare optional frontmatter fields explicitly so queries keep working
+// even when no markdown file currently sets a given field.
+exports.createSchemaCustomization = ({ actions }) => {
+  actions.createTypes(`
+    type MarkdownRemark implements Node {
+      frontmatter: MarkdownRemarkFrontmatter
+    }
+    type MarkdownRemarkFrontmatter {
+      github: String
+      external: String
+      url: String
+      anchor: String
+      overline: String
+      tagline: String
+      cta: String
+      ctaUrl: String
+      journal: String
+      year: String
+      authors: String
+      tag: String
+      status: String
+      period: String
+      org: String
+      orgUrl: String
+    }
+  `);
+};
+
 exports.createPages = async ({ actions, graphql, reporter }) => {
   const { createPage } = actions;
   const postTemplate = path.resolve(`src/templates/post.js`);
